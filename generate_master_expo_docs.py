@@ -28,6 +28,10 @@ def generate_documentation():
     target_md_desktop = desktop_dir / "ScamShield_Expo_Master_Documentation.md"
     target_md_artifact = artifact_dir / "ScamShield_Expo_Master_Documentation.md"
 
+    target_html_docs = docs_dir / "ScamShield_Expo_Master_Documentation.html"
+    target_html_desktop = desktop_dir / "ScamShield_Expo_Master_Documentation.html"
+    target_html_artifact = artifact_dir / "ScamShield_Expo_Master_Documentation.html"
+
     target_pdf_desktop = desktop_dir / "ScamShield_Expo_Master_Documentation.pdf"
     target_pdf_artifact = artifact_dir / "ScamShield_Expo_Master_Documentation.pdf"
 
@@ -49,7 +53,14 @@ def generate_documentation():
     temp_html = Path(os.environ.get("TEMP", ".")) / "scamshield_expo_doc.html"
     with open(temp_html, "w", encoding="utf-8") as f:
         f.write(html_content)
-    print(f"  --> Temporary HTML written to: {temp_html}")
+    with open(target_html_docs, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    with open(target_html_desktop, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    with open(target_html_artifact, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    print(f"  --> HTML saved to: {target_html_desktop}")
+    print(f"  --> HTML saved to: {target_html_artifact}")
 
     print("Step 3: Compiling PDF via Headless Microsoft Edge Engine...")
     edge_paths = [
@@ -93,7 +104,7 @@ def generate_documentation():
 def build_markdown_content():
     return """# 🛡️ SCAMSHIELD — YOUR FIRST LINE OF DEFENSE AGAINST ONLINE SCAMS
 ## Comprehensive Project Expo Technical Documentation & System Specification
-**Academic Year 2026 | Department of Computer Science & Engineering | Information Security & Applied AI**
+**Department of Computer Science & Engineering | Information Security & Applied AI**
 
 ---
 
@@ -632,7 +643,7 @@ ScamShield represents a paradigm shift in digital scam mitigation. By transition
 With its **6 signature innovations**—Scam Attack Chain Detection, Scam DNA Fingerprinting, UPI Payment Safety Guard, Attacker Next-Move Prediction, Community Immunity Network, and Indian Multilingual Code-Mixed Processing—ScamShield provides an industrial-grade, university-expo-level cybersecurity product. Verified by rigorous automated testing (26/26 passing pytest tests) and empirical benchmark performance (86.49% real-world accuracy, sub-15ms wire speed), ScamShield stands ready for real-world deployment across browser, mobile, and enterprise environments.
 
 ---
-*Report certified by ScamShield Engineering & Cybersecurity Research Group &bull; Academic Year 2026*
+*Report certified by ScamShield Engineering & Cybersecurity Research Group*
 """
 
 def build_html_content():
@@ -652,11 +663,17 @@ def build_html_content():
       color: #64748B;
     }
     @top-right {
-      content: "ScamShield Master Expo Specification | Dept. of CSE (2026)";
+      content: "ScamShield Master Expo Specification | Dept. of CSE";
       font-size: 7.5pt;
       font-family: 'Segoe UI', system-ui, sans-serif;
       color: #0F766E;
       font-weight: 600;
+    }
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
     }
   }
 
@@ -881,7 +898,12 @@ def build_html_content():
 <!-- COVER PAGE -->
 <div class="cover-container">
   <div>
-    <span class="cover-badge">University Project Expo 2026 &bull; Technical Specification</span>
+    <div class="no-print" style="margin-bottom: 12px; text-align: right;">
+      <button onclick="window.print()" style="background: #0F766E; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 11px;">
+        🖨️ Download / Print PDF Document
+      </button>
+    </div>
+    <span class="cover-badge">University Project Expo &bull; Technical Specification</span>
     <h1 class="cover-title">SCAMSHIELD</h1>
     <div class="cover-subtitle">Your First Line of Defense Against Online Scams<br>A Proactive Multi-Vector AI Cyber Defense Platform</div>
     <div class="cover-desc">
@@ -908,13 +930,9 @@ def build_html_content():
       <strong>Key Innovations</strong>
       <span>Attack Chain Detection, Scam DNA, UPI Guard, Next-Move Forecaster</span>
     </div>
-    <div class="meta-item">
-      <strong>Benchmark Accuracy</strong>
-      <span>86.49% Real-World Accuracy &bull; 13.45ms Latency &bull; 90.20% F1</span>
-    </div>
-    <div class="meta-item">
-      <strong>Academic Year</strong>
-      <span>2026 &bull; Final Year Project Exhibition</span>
+    <div class="meta-item" style="grid-column: span 2;">
+      <strong>Empirical Benchmark Performance</strong>
+      <span>86.49% Real-World Accuracy &bull; 13.45ms Latency &bull; 90.20% F1-Score &bull; 26/26 Automated Tests Passing</span>
     </div>
   </div>
 
@@ -1593,7 +1611,7 @@ Validated through <strong>26 automated pytest verification tests</strong> and an
     END OF SPECIFICATION DOCUMENT &bull; CERTIFIED FOR PROJECT EXPO SUBMISSION
   </p>
   <p style="font-size: 7.5pt; color: #64748B; margin: 0;">
-    ScamShield Project &bull; Department of Computer Science & Engineering &bull; Information Security & Applied AI (2026)
+    ScamShield Project &bull; Department of Computer Science & Engineering &bull; Information Security & Applied AI
   </p>
 </div>
 

@@ -1,6 +1,6 @@
 # 🛡️ SCAMSHIELD — YOUR FIRST LINE OF DEFENSE AGAINST ONLINE SCAMS
 ## Comprehensive Project Expo Technical Documentation & System Specification
-**Academic Year 2026 | Department of Computer Science & Engineering | Information Security & Applied AI**
+**Department of Computer Science & Engineering | Information Security & Applied AI**
 
 ---
 
@@ -539,4 +539,4 @@ ScamShield represents a paradigm shift in digital scam mitigation. By transition
 With its **6 signature innovations**—Scam Attack Chain Detection, Scam DNA Fingerprinting, UPI Payment Safety Guard, Attacker Next-Move Prediction, Community Immunity Network, and Indian Multilingual Code-Mixed Processing—ScamShield provides an industrial-grade, university-expo-level cybersecurity product. Verified by rigorous automated testing (26/26 passing pytest tests) and empirical benchmark performance (86.49% real-world accuracy, sub-15ms wire speed), ScamShield stands ready for real-world deployment across browser, mobile, and enterprise environments.
 
 ---
-*Report certified by ScamShield Engineering & Cybersecurity Research Group &bull; Academic Year 2026*
+*Report certified by ScamShield Engineering & Cybersecurity Research Group*
